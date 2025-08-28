@@ -20,6 +20,10 @@
             {
                 "command": "templ.templates",
                 "title": "create templ folder"
+            },
+            {
+                "command": "templ.fromFocus",
+                "title": "create sources from focus"
             }
         ]
     },

@@ -82,11 +82,13 @@ export function activate(context: vscode.ExtensionContext) {
         try {
             const focus = new Focus();
 
-            const file: string = await new FocusFile(
-                focus
+            const focusFileNoExt: string = await new PureFileName(
+                await new FocusFile(
+                    focus
+                ).fetch()
             ).fetch();
 
-            const dir: string = await new FocusFile(
+            const dir: string = await new FocusDir(
                 focus
             ).fetch();
 
@@ -97,19 +99,18 @@ export function activate(context: vscode.ExtensionContext) {
 
             const files = fs.readdirSync(dir);
             files.forEach(async (file) => {
-                const filePath = path.join(dir, '.templates', file);
-                if (fs.statSync(filePath).isFile()) {
+                const filePath = path.join(dir, file);
+                const fileNoExt = await new PureFileName(file).fetch();
+                if (fileNoExt === focusFileNoExt && fs.statSync(filePath).isFile()) {
                     new File(
                         new Path(
                             path.join(dir, file)
                         ).resolve(name),
                         new Content(
                             await new FromFile(
-                                path.join(dir, '.templates', file)
+                                path.join(dir, file)
                             ).fetch(),
-                            await new PureFileName(
-                                file
-                            ).fetch()
+                            fileNoExt
                         ).resolve(name)
                     ).save();
                 }

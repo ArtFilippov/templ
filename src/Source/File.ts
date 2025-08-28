@@ -13,6 +13,7 @@ export class File implements Source {
     }
 
     save(): void {
+        console.log('trying to save file: %s', this.way)
         fs.writeFileSync(this.way, this.content);
         vscode.window.showInformationMessage(`File "${this.way}" created successfully".`);
     }

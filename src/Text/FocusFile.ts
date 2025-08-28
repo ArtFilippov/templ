@@ -2,7 +2,7 @@ import { CacheResult, Text } from './Text';
 import * as path from 'path';
 import * as fs from 'fs/promises';
 
-export class FocusDir implements Text {
+export class FocusFile implements Text {
     private focus: Text;
 
     constructor(focus: Text) {
