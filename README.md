@@ -13,16 +13,30 @@
 
 ## Usage
 
-### Step 1: Setting up templates
+### Case 1: Creating source files for a new class or module
+This case is used when you want to create a new set of source files for a class by manually specifying its name.
+
+#### Step 1: Setting up templates
 1. Navigate to the module folder containing similar components.
 2. Run the command `templ: create templ folder`.
 3. A `.templates` folder will appear in the current module directory.
 4. Add the template files you want to use for generating source files to this folder.
 
-### Step 2: Generating source files
+#### Step 2: Generating source files
 1. Open the command palette in VS Code (`Ctrl+Shift+P`) and run the command `templ: create sources`.
 2. Enter the name of the new class or module.
 3. The extension will automatically create a set of files based on the templates in the `.templates` folder.
+
+---
+
+### Case 2: Creating source files based on a focus file
+This case is used when you want to generate source files using an existing file as a "focus".
+
+1. Open the file you want to use as the "focus" (e.g., `MyComponent.js`).
+2. Open the command palette in VS Code (`Ctrl+Shift+P`) and run the command `templ: create sources from focus`.
+3. The extension will automatically create a set of files based on the templates in the `.templates` folder, using the name of the focus file (e.g., `MyComponent`) for the new files.
+
+---
 
 ### Example
 If the `.templates` folder contains the following files:
