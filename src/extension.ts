@@ -3,6 +3,7 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { Focus } from './Text/Focus';
 import { FocusDir } from './Text/FocusDir';
+import { FocusFile } from './Text/FocusFile';
 import { TextFromInput } from './Text/TextFromInput';
 import { File } from './Source/File';
 import { FromFile } from './Text/FromFile';
@@ -77,7 +78,52 @@ export function activate(context: vscode.ExtensionContext) {
         }
     });
 
-    context.subscriptions.push(createTemplatesDir);
+    const fromFocus = vscode.commands.registerCommand('templ.fromFocus', async () => {
+        try {
+            const focus = new Focus();
+
+            const file: string = await new FocusFile(
+                focus
+            ).fetch();
+
+            const dir: string = await new FocusFile(
+                focus
+            ).fetch();
+
+            const name: string = await new TextFromInput(
+                'Enter the name of the Class to create',
+                'Class'
+            ).fetch();
+
+            const files = fs.readdirSync(dir);
+            files.forEach(async (file) => {
+                const filePath = path.join(dir, '.templates', file);
+                if (fs.statSync(filePath).isFile()) {
+                    new File(
+                        new Path(
+                            path.join(dir, file)
+                        ).resolve(name),
+                        new Content(
+                            await new FromFile(
+                                path.join(dir, '.templates', file)
+                            ).fetch(),
+                            await new PureFileName(
+                                file
+                            ).fetch()
+                        ).resolve(name)
+                    ).save();
+                }
+            });
+        } catch (error) {
+            if (error instanceof Error) {
+                vscode.window.showErrorMessage(`Failed to create file: ${error.message}`);
+            } else {
+                vscode.window.showErrorMessage(`Failed to create file: unknown`);
+            }
+        }
+    });
+
+    context.subscriptions.push(fromFocus);
 }
 
 // This method is called when your extension is deactivated

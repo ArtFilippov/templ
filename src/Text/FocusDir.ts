@@ -1,4 +1,4 @@
-import { Text } from './Text';
+import { CacheResult, Text } from './Text';
 import * as path from 'path';
 import * as fs from 'fs';
 
@@ -9,6 +9,7 @@ export class FocusDir implements Text {
         this.focus = focus;
     }
 
+    @CacheResult
     async fetch(): Promise<string> {
         const focusPath: string = await this.focus.fetch();
         const isDirectory = fs.statSync(focusPath).isDirectory();

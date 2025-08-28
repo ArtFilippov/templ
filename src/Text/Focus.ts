@@ -1,4 +1,4 @@
-import { Text } from './Text';
+import { CacheResult, Text } from './Text';
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
@@ -8,6 +8,7 @@ export class Focus implements Text {
     constructor() {
     }
 
+    @CacheResult
     async fetch(): Promise<string> {
         const selectedFiles = vscode.window.activeTextEditor
             ? [vscode.window.activeTextEditor.document.uri]
